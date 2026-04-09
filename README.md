@@ -42,6 +42,21 @@
 
 ---
 
+## 🔧 Fork: Multi-Document CorpusIndex Layer
+
+This is a fork of [VectifyAI/PageIndex](https://github.com/VectifyAI/PageIndex) with an additional `corpusindex/` package built on top.
+
+**Added in this fork:**
+- `corpusindex/` — folder-level indexing, SQLite metadata, and a LLM-generated topic/subtopic taxonomy tree
+- `CorpusIndex` class: index entire folders of PDFs, build topic trees, query by topic/subtopic/date/name
+- Incremental re-indexing (SHA-256 hash-based change detection — skips unchanged files)
+
+The `pageindex/` package is **unchanged** from upstream.
+
+See [AGENTS.md](AGENTS.md) and [docs/INDEX.md](docs/INDEX.md) for full documentation.
+
+---
+
 # 📑 Introduction to PageIndex
 
 Are you frustrated with vector database retrieval accuracy for long professional documents? Traditional vector-based RAG relies on semantic *similarity* rather than true *relevance*. But **similarity ≠ relevance** — what we truly need in retrieval is **relevance**, and that requires **reasoning**. When working with professional documents that demand domain expertise and multi-step reasoning, similarity search often falls short.
